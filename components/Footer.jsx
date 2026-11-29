@@ -8,6 +8,7 @@ import Logo from './Logo';
 import { company, whatsappUrl } from '@/lib/seo-metadata';
 import { services } from '@/lib/services';
 import CookieSettingsButton from './CookieSettingsButton';
+import { irASeccion } from '@/lib/ir-a-seccion';
 
 const WHATSAPP_FOOTER_MESSAGE =
   'Estimado, me gustaría recibir más información sobre sus servicios. Gracias.';
@@ -95,12 +96,17 @@ export default function Footer() {
             <ul className="space-y-3">
               {footerLinks.map((link) => (
                 <li key={link.label} className="group">
+                  {/* El desplazamiento del hover va en el contenido, no en el enlace: si se movía
+                      el enlace, se apartaba del cursor en su borde izquierdo y el clic caía fuera */}
                   <Link
                     href={link.href}
-                    className="text-white/55 hover:text-[#00b4d8] transition-colors duration-300 hover:translate-x-2 inline-flex items-center gap-2"
+                    onClick={(e) => irASeccion(e, link.href)}
+                    className="text-white/55 hover:text-[#00b4d8] transition-colors duration-300 inline-flex pr-2"
                   >
-                    <span className="text-[#00b4d8] opacity-0 group-hover:opacity-100 transition-all duration-300">›</span>
-                    {link.label}
+                    <span className="inline-flex items-center gap-2 transition-transform duration-300 group-hover:translate-x-2">
+                      <span aria-hidden="true" className="text-[#00b4d8] opacity-0 group-hover:opacity-100 transition-all duration-300">›</span>
+                      {link.label}
+                    </span>
                   </Link>
                 </li>
               ))}
@@ -119,9 +125,11 @@ export default function Footer() {
             <ul className="space-y-3 text-sm">
               {services.map((service) => (
                 <li key={service.slug} className="group">
-                  <Link href={`/servicios/${service.slug}`} className="text-white/55 hover:text-[#00b4d8] transition-colors duration-300 hover:translate-x-2 inline-flex items-center gap-2">
-                    <span className="text-[#00b4d8] opacity-0 group-hover:opacity-100 transition-all duration-300">›</span>
-                    {service.title}
+                  <Link href={`/servicios/${service.slug}`} className="text-white/55 hover:text-[#00b4d8] transition-colors duration-300 inline-flex pr-2">
+                    <span className="inline-flex items-center gap-2 transition-transform duration-300 group-hover:translate-x-2">
+                      <span aria-hidden="true" className="text-[#00b4d8] opacity-0 group-hover:opacity-100 transition-all duration-300">›</span>
+                      {service.title}
+                    </span>
                   </Link>
                 </li>
               ))}

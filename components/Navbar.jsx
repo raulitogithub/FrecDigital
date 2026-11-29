@@ -7,6 +7,7 @@ import { motion } from 'framer-motion';
 import { Menu, X, ChevronDown, ArrowRight } from 'lucide-react';
 import Logo from './Logo';
 import { services } from '@/lib/services';
+import { irASeccion } from '@/lib/ir-a-seccion';
 
 // Rutas absolutas ("/#…") para que el menú funcione desde cualquier página.
 // "Servicios" lleva a /servicios (con submenú en escritorio); `section` es la
@@ -104,6 +105,7 @@ export default function Navbar() {
               const linkEl = (
                 <Link
                   href={link.href}
+                  onClick={(e) => irASeccion(e, link.href)}
                   className={`relative inline-flex items-center gap-1 text-sm font-medium transition-all duration-300 group ${
                     isActive(link) ? 'text-[#00b4d8]' : 'text-[#1a3a6b]/70 hover:text-[#00b4d8]'
                   }`}
@@ -225,7 +227,10 @@ export default function Navbar() {
                       ? 'text-[#00b4d8] bg-[#e8f4fc] font-semibold'
                       : 'text-[#1a3a6b]/70 hover:text-[#00b4d8] hover:bg-[#f0f9ff]'
                   }`}
-                  onClick={() => setIsMenuOpen(false)}
+                  onClick={(e) => {
+                    setIsMenuOpen(false);
+                    irASeccion(e, link.href);
+                  }}
                 >
                   {link.label}
                 </Link>
