@@ -62,7 +62,7 @@ export default function ServicesSection() {
           <div className="w-16 h-1 bg-[#00b4d8] rounded-full mx-auto mt-4 mb-6" />
           
           <p className="text-xl text-white/50 max-w-2xl mx-auto">
-            Soluciones completas de inteligencia artificial para llevar tu negocio al siguiente nivel
+            Inteligencia artificial y software a medida para llevar tu negocio al siguiente nivel
           </p>
         </motion.div>
 
@@ -81,6 +81,12 @@ export default function ServicesSection() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, ease: 'easeOut', delay: index * 0.1 }}
               viewport={{ once: true }}
+              // Con un número impar de servicios, el último va centrado en vez de solo a la izquierda
+              className={
+                index === services.length - 1 && services.length % 2
+                  ? 'md:col-span-2 md:justify-self-center md:w-[calc(50%_-_0.75rem)]'
+                  : undefined
+              }
             >
               <ServiceCard {...service} />
             </motion.div>

@@ -53,13 +53,19 @@ export default function ServiciosPage() {
           <h1 className="text-4xl md:text-5xl font-bold font-display text-[#1a3a6b] mb-4">Servicios</h1>
           <p className="text-lg text-[#4a6080] max-w-3xl mb-12">
             FrecDigital es una consultora de inteligencia artificial aplicada para pymes e industria, con
-            actividad en España y Ecuador. Estas son las soluciones que ofrecemos.
+            actividad en España y Ecuador. Además de soluciones de IA, desarrollamos software a medida:
+            aplicaciones web, apps móviles y sistemas de gestión.
           </p>
           <ul className="grid gap-5 sm:grid-cols-2">
-            {services.map((s) => {
+            {services.map((s, i) => {
               const Icon = s.icon;
+              // Con un número impar de servicios, el último va centrado
+              const ultimoSolo = i === services.length - 1 && services.length % 2;
               return (
-                <li key={s.slug}>
+                <li
+                  key={s.slug}
+                  className={ultimoSolo ? 'sm:col-span-2 sm:justify-self-center sm:w-[calc(50%_-_0.625rem)]' : undefined}
+                >
                   <Link
                     href={`/servicios/${s.slug}`}
                     className="group flex h-full flex-col rounded-2xl border border-[#d6e6f3] bg-white p-6 hover:border-[#00b4d8] hover:shadow-lg transition-all"
